@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Explore Huffman coding with an interactive frequency table, binary tree, encoded bitstream, and decoder.">
+  <title>Huffman Tree &amp; Bitstream Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Huffman Studio home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy">
+          <strong>Huffman Studio</strong>
+          <small>DATA STRUCTURES LAB</small>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <div class="status-pill"><span class="status-dot"></span> LOCAL WORKSPACE</div>
+        <button class="icon-button help-button" id="helpButton" type="button" aria-label="How to use Huffman Studio" title="How it works">?</button>
+      </div>
+    </header>
+
+    <main id="top" class="main-content">
+      <section class="hero-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE ALGORITHM EXPLORER</div>
+          <h1>Huffman Tree <span>&amp; Bitstream Studio</span></h1>
+          <p class="hero-subtitle">Turn text into prefix-free binary codes. Follow every merge, inspect each bit, and decode it back.</p>
+        </div>
+        <div class="hero-chip"><span class="chip-icon">⌘</span><span>GREEDY ALGORITHM<br><b>HUFFMAN CODING</b></span></div>
+      </section>
+
+      <section class="workspace-grid">
+        <aside class="panel input-panel">
+          <div class="panel-heading">
+            <div class="section-title-wrap">
+              <span class="step-number">01</span>
+              <div><h2>Input message</h2><p>Choose a sample or enter your own text.</p></div>
+            </div>
+            <span class="live-tag"><span></span> READY</span>
+          </div>
+
+          <div class="preset-row" aria-label="Sample text presets">
+            <button class="preset-button active" type="button" data-sample="mississippi">MISSISSIPPI</button>
+            <button class="preset-button" type="button" data-sample="banana">BANANA</button>
+            <button class="preset-button" type="button" data-sample="phrase">A PHRASE</button>
+          </div>
+
+          <label class="field-label" for="sourceText">SOURCE TEXT <span id="characterCount">11 characters</span></label>
+          <textarea id="sourceText" spellcheck="false" maxlength="5000" placeholder="Type or paste your message here...">MISSISSIPPI</textarea>
+          <div class="input-footer">
+            <span><span class="tiny-dot"></span> UTF-8 input supported</span>
+            <button class="text-button" id="clearInput" type="button">Clear text <span aria-hidden="true">×</span></button>
+          </div>
+          <button class="primary-button" id="buildButton" type="button">
+            <span class="button-symbol">↗</span> Build Huffman tree <span class="button-arrow">→</span>
+          </button>
+
+          <div class="panel-divider"></div>
+
+          <div class="subsection-heading">
+            <div><h3>Frequency table</h3><p>Character counts in your message</p></div>
+            <span id="symbolCount" class="count-badge">0 SYMBOLS</span>
+          </div>
+          <div class="frequency-table-wrap">
+            <table class="frequency-table">
+              <thead><tr><th>CHARACTER</th><th>FREQUENCY</th><th>SHARE</th></tr></thead>
+              <tbody id="frequencyBody"><tr><td class="empty-cell" colspan="3">Build a tree to see frequencies.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="frequency-note"><span class="note-icon">i</span> The least frequent nodes are combined first.</div>
+        </aside>
+
+        <section class="panel tree-panel">
+          <div class="panel-heading tree-heading">
+            <div class="section-title-wrap">
+              <span class="step-number">02</span>
+              <div><h2>Huffman tree</h2><p>Each merge creates a parent with the sum of its children.</p></div>
+            </div>
+            <div class="tree-legend"><span><i class="legend-dot parent-dot"></i> Parent</span><span><i class="legend-dot leaf-dot"></i> Character</span></div>
+          </div>
+          <div class="tree-toolbar">
+            <div class="tree-path-key"><span class="branch-key zero-key">0</span> LEFT BRANCH <span class="branch-key one-key">1</span> RIGHT BRANCH</div>
+            <span id="treeSummary" class="tree-summary">AWAITING INPUT</span>
+          </div>
+          <div class="tree-viewport" id="treeViewport">
+            <div id="treeEmpty" class="tree-empty">
+              <div class="empty-tree-icon"><span></span><span></span><span></span></div>
+              <strong>Your tree will appear here</strong>
+              <p>Enter a message and build the tree to<br>visualize the merging process.</p>
+            </div>
+            <svg id="treeSvg" class="tree-svg" role="img" aria-label="Huffman binary tree visualization" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="tree-footer">
+            <span><i class="footer-spark">✦</i> Prefix-free property: no code is the prefix of another.</span>
+            <span id="treeDepth">MAX DEPTH —</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="lower-grid">
+        <section class="panel codes-panel">
+          <div class="panel-heading compact-heading">
+            <div class="section-title-wrap">
+              <span class="step-number">03</span>
+              <div><h2>Code lookup</h2><p>Character-to-binary mapping</p></div>
+            </div>
+            <span id="codeCount" class="count-badge">0 CODES</span>
+          </div>
+          <div class="code-table-wrap">
+            <table class="code-table">
+              <thead><tr><th>CHARACTER</th><th>FREQ.</th><th>HUFFMAN CODE</th><th>BITS</th></tr></thead>
+              <tbody id="codeBody"><tr><td colspan="4" class="empty-cell">Your codes will appear here.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="code-table-footer"><span>Codes are unique and prefix-free.</span><span class="mono-label">BINARY / BASE 2</span></div>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-heading compact-heading">
+            <div class="section-title-wrap">
+              <span class="step-number">04</span>
+              <div><h2>Encoded bitstream</h2><p>Your message, compressed into bits</p></div>
+            </div>
+            <button class="copy-button" id="copyBits" type="button" disabled><span>▣</span> Copy bits</button>
+          </div>
+          <div class="bitstream-tools">
+            <span class="field-label">ENCODED OUTPUT</span>
+            <label class="toggle-label"><input id="groupBits" type="checkbox" checked><span class="toggle-track"><span></span></span> Group in 8s</label>
+          </div>
+          <div class="bitstream-box" id="bitstreamBox"><span class="bitstream-placeholder">Your encoded bitstream will appear here.</span></div>
+          <div class="bitstream-footer"><span id="bitCount">0 BITS</span><span id="groupHint">GROUPED INTO 8-BIT CHUNKS</span></div>
+
+          <div class="decoder-block">
+            <div class="decoder-heading"><div><h3>Decoder</h3><p>Paste or edit a binary stream to recover text.</p></div><span id="decodeStatus" class="decode-status idle">WAITING</span></div>
+            <textarea id="decoderInput" class="decoder-input" spellcheck="false" placeholder="Enter a binary stream (0s and 1s)..." aria-label="Binary input to decode"></textarea>
+            <div class="decoded-output"><span class="field-label">DECODED MESSAGE</span><p id="decodedText">Decoded text will show here.</p></div>
+            <div id="decodeMessage" class="decode-message">Whitespace is ignored. Only 0 and 1 are accepted.</div>
+          </div>
+        </section>
+      </section>
+
+      <section class="stats-grid" aria-label="Compression statistics">
+        <article class="stat-card"><div class="stat-top"><span>ORIGINAL SIZE</span><span class="stat-icon original-icon">▤</span></div><strong id="originalBits">—<small> bits</small></strong><p>UTF-8 baseline · 8 bits per byte</p></article>
+        <article class="stat-card"><div class="stat-top"><span>COMPRESSED SIZE</span><span class="stat-icon compressed-icon">⌁</span></div><strong id="compressedBits">—<small> bits</small></strong><p>Huffman encoded bitstream</p></article>
+        <article class="stat-card savings-card"><div class="stat-top"><span>SPACE SAVED</span><span class="stat-icon savings-icon">↘</span></div><strong id="spaceSaved">—<small>%</small></strong><p id="savingsCaption">Compared with UTF-8 baseline</p></article>
+        <article class="stat-card"><div class="stat-top"><span>AVERAGE CODE LENGTH</span><span class="stat-icon average-icon">∿</span></div><strong id="averageLength">—<small> bits / char</small></strong><p>Compressed bits ÷ characters</p></article>
+      </section>
+      <p class="stats-footnote">Size comparison measures the encoded bitstream payload against UTF-8 source bits. Tree and code-table metadata are not included.</p>
+
+      <footer class="app-footer"><span>HUFFMAN TREE &amp; BITSTREAM STUDIO</span><span>BUILT FOR ALGORITHM EXPLORATION <i>✦</i></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="guideModal" hidden>
+    <section class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="modal-top"><span class="modal-kicker">QUICK GUIDE</span><button class="icon-button modal-close" id="closeGuide" type="button" aria-label="Close guide">×</button></div>
+      <h2 id="guideTitle">How Huffman coding works</h2>
+      <p class="modal-intro">Huffman coding is a lossless compression method. Frequent characters get shorter codes, while less frequent characters get longer codes.</p>
+      <div class="guide-steps">
+        <div class="guide-step"><span>01</span><div><strong>Count frequencies</strong><p>Count how often each character appears in the source message.</p></div></div>
+        <div class="guide-step"><span>02</span><div><strong>Build the tree</strong><p>Repeatedly combine the two lowest-frequency nodes until one root remains.</p></div></div>
+        <div class="guide-step"><span>03</span><div><strong>Read binary codes</strong><p>Follow left edges as 0 and right edges as 1. Each leaf gets its path as a code.</p></div></div>
+        <div class="guide-step"><span>04</span><div><strong>Encode and decode</strong><p>Replace each character with its code. The prefix-free tree makes decoding unambiguous.</p></div></div>
+      </div>
+      <div class="guide-tip"><span>TIP</span> Try a message with repeated letters, then compare it with a message where every character is different.</div>
+      <button class="primary-button modal-action" id="gotItButton" type="button">Got it <span class="button-arrow">→</span></button>
+    </section>
+  </div>
+</body>
+</html>
